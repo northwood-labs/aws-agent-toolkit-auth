@@ -16,7 +16,7 @@ from importlib.metadata import version
 MCP_ENDPOINT = "https://aws-mcp.us-east-1.api.aws/mcp"
 PROXY_PACKAGE = "mcp-proxy-for-aws@latest"
 DEFAULT_REGION = "us-west-2"
-BREW_FORMULAE = {"aws": "awscli", "uvx": "uv"}
+BREW_FORMULAE: dict[str, str] = {"aws": "awscli", "uvx": "uv"}
 
 # ------------------------------------------------------------------------------
 # PRIVATE FUNCTIONS
@@ -83,7 +83,7 @@ def _proxy_env(
     """
     Copy the base environment and set AWS_PROFILE and AWS_REGION.
     """
-    env = dict(base)
+    env: dict[str, str] = dict(base)
     env["AWS_PROFILE"] = profile
     env["AWS_REGION"] = region
 
@@ -101,8 +101,8 @@ def _missing_message(missing: list[str]) -> str:
     """
     Build one message naming every missing executable and how to install it.
     """
-    formulae = " ".join(BREW_FORMULAE[name] for name in missing)
-    names = ", ".join(missing)
+    formulae: str = " ".join(BREW_FORMULAE[name] for name in missing)
+    names: str = ", ".join(missing)
 
     if len(missing) == 1:
         return f"required command not found on PATH: {names}. Install it with Homebrew: brew install {formulae}"
@@ -138,19 +138,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     """
     Sign in with AWS SSO, then replace this process with the MCP proxy.
     """
-    args = _build_parser().parse_args(argv)
+    args: argparse.Namespace = _build_parser().parse_args(argv)
     profile: str = args.profile
     region: str = args.region
 
-    missing = _find_missing()
+    missing: list[str] = _find_missing()
 
     if missing:
         _error(_missing_message(missing))
 
         return 127
 
-    aws = shutil.which("aws")
-    uvx = shutil.which("uvx")
+    aws: str | None = shutil.which("aws")
+    uvx: str | None = shutil.which("uvx")
 
     if aws is None or uvx is None:
         # PATH changed between the check and the lookup.
@@ -159,7 +159,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 127
 
     try:
-        result = subprocess.run(_login_command(aws, profile), check=False)
+        result: subprocess.CompletedProcess[bytes] = subprocess.run(_login_command(aws, profile), check=False)
     except KeyboardInterrupt:
         _error(f"sign-in for profile '{profile}' was interrupted.")
 
@@ -175,7 +175,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         return _exit_code(result.returncode)
 
-    env = _proxy_env(os.environ, profile, region)
+    env: dict[str, str] = _proxy_env(os.environ, profile, region)
 
     try:
         os.execvpe(uvx, _proxy_command(uvx), env)

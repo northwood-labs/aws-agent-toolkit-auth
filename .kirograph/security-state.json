@@ -1,0 +1,1 @@
+{"format":1,"manifests":"3340bd399196568df490b865c2cb4a19f77e587a","config":"[[\"OSV\"],true,[],[\"**/node_modules/**\",\"**/dist/**\",\"**/build/**\",\"**/.git/**\",\"*.min.js\",\"**/.kirograph/**\"]]","enrichedAt":1798596071607}

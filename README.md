@@ -10,14 +10,16 @@ You need the AWS CLI and `uv` on your `PATH`. On macOS, install both with Homebr
 brew install awscli uv
 ```
 
-You also need an AWS CLI profile that is configured for IAM Identity Center (SSO). The profile must exist in `~/.aws/config` and have SSO settings such as `sso_session` or `sso_start_url`. If you have not created one yet, run `aws configure sso`.
+You also need an AWS CLI profile that is configured for IAM Identity Center (SSO). The profile must exist in `~/.aws/config` and have SSO settings such as `sso_session` or `sso_start_url`.
+
+→ [AWS SSO Manager](https://github.com/northwood-labs/aws-sso-manager) makes managing AWS Identity Center credentials _significantly_ easier.
 
 ## Installation
 
 There is nothing to install. `uvx` downloads and runs the package on demand:
 
 ```bash
-uvx aws-agent-toolkit-auth --profile my-profile
+uvx aws-agent-toolkit-auth --profile <profile>
 ```
 
 ## Usage
@@ -46,7 +48,7 @@ Add the launcher as the command for an MCP server entry. This example uses the J
 ```json
 {
   "mcpServers": {
-    "aws": {
+    "aws-agent-toolkit": {
       "command": "uvx",
       "args": [
         "aws-agent-toolkit-auth",
@@ -63,7 +65,7 @@ To use another region, add `"--region"` and the Region name to `args`:
 ```json
 {
   "mcpServers": {
-    "aws": {
+    "aws-agent-toolkit": {
       "command": "uvx",
       "args": [
         "aws-agent-toolkit-auth",
@@ -99,4 +101,4 @@ You stopped the sign-in before it finished, so the proxy was not started. Start 
 
 The message includes the operating system error. Confirm that `uvx` runs on its own with `uvx --version`.
 
-All launcher messages go to standard error, so they never mix with the MCP protocol traffic on standard output.
+All launcher messages go to `stderr`, so they never mix with the MCP protocol traffic on standard output.

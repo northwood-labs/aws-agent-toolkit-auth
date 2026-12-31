@@ -83,8 +83,7 @@ BREW_FORMULAE = {"aws": "awscli", "uvx": "uv"}
 ### Public function
 
 ```python
-def main(argv: Sequence[str] | None = None) -> int:
-    ...
+def main(argv: Sequence[str] | None = None) -> int: ...
 ```
 
 Behavior, in order:

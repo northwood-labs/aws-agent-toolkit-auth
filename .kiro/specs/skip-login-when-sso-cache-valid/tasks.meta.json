@@ -1,0 +1,343 @@
+{
+  "pbtResults": {
+    "2.1 Write the property test for Property 1 in `tests/test_prop_cache_skip.py`": {
+      "status": "passed",
+      "failingExample": "Both tests fail on unfixed code. Example: profile='0', valid sso_session cache (expiresAt in the future) → run_calls == [(['/usr/local/bin/aws','sso','login','--profile','0'], {'check': False})], expected []. Also failed for legacy start-URL profiles (e.g. profile='q'). 100/101 assertions failed in the run.",
+      "lastRunTimestamp": 1798749242125
+    },
+    "4.4 Verify the exploration test now passes": {
+      "status": "passed",
+      "lastRunTimestamp": 1798749377153
+    },
+    "5.1 Add Property 2 to `tests/test_prop_cache_skip.py`: absent or expired cache runs login once, then the proxy": {
+      "status": "passed",
+      "lastRunTimestamp": 1798749425582
+    }
+  },
+  "executionHistory": {
+    "1.1 Extend `run_main` in `tests/_helpers.py` with optional `config_text`, `cache_files`, and `now` parameters": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749129784
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749141973
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749188173
+      }
+    ],
+    "1.2 Add helper functions that build a config file for an `sso_session` profile and a legacy `sso_start_url` profile, and write a cache file named by SHA-1 hex digest with a given `expiresAt`": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749130067
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749192069
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749218323
+      }
+    ],
+    "2.1 Write the property test for Property 1 in `tests/test_prop_cache_skip.py`": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749130590
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749223606
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749249306
+      }
+    ],
+    "3.1 Write the property test for Property 6 covering the login-runs path": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749131108
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749254021
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749281907
+      }
+    ],
+    "3.2 Confirm the existing `tests/test_cli.py` examples and `test_prop_*.py` files pass on unfixed code with the isolated helper": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749131608
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749285755
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749301858
+      }
+    ],
+    "4.1 Add `_config_path`, `_cache_key`, `_parse_expiry`, and `_cache_is_valid` as private functions": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749132120
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749306625
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749332426
+      }
+    ],
+    "4.2 Call `_cache_is_valid` in `main` after executable resolution and before login, and skip the login block when it returns True": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749132644
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749336892
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749353748
+      }
+    ],
+    "4.3 Add one sentence to the README usage section stating that sign-in is skipped while the cached token is valid": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749133137
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749357349
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749368082
+      }
+    ],
+    "4.4 Verify the exploration test now passes": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749133657
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749371231
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749382105
+      }
+    ],
+    "4.5 Verify the preservation tests still pass": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749134188
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749385440
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749395796
+      }
+    ],
+    "5.1 Add Property 2 to `tests/test_prop_cache_skip.py`: absent or expired cache runs login once, then the proxy": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749134683
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749402194
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749432549
+      }
+    ],
+    "5.2 Write `tests/test_prop_cache_unusable.py` for Property 3: corrupt cache contents and unresolvable profiles run login without raising": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749135171
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749436577
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749474100
+      }
+    ],
+    "5.3 Write `tests/test_prop_cache_key.py` for Property 4: file name equals the SHA-1 hex digest reference, and `sso_session` wins over `sso_start_url`": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749135648
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749477769
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749503474
+      }
+    ],
+    "5.4 Write `tests/test_prop_expiry.py` for Property 5: timestamp round trip for the `Z` and `UTC` suffix forms": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749136151
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749507335
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749526767
+      }
+    ],
+    "5.5 Add example tests to `tests/test_cli.py`": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749136670
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749530380
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749572936
+      }
+    ],
+    "5.6 Extend `test_prop_env` and `test_prop_stdout` to the skip path": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749137167
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749576708
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749601941
+      }
+    ],
+    "6. Checkpoint: run the full verification workflow": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749137659
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749606008
+      },
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749616102
+      }
+    ],
+    "1. Add test isolation to the run helper": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749218845
+      }
+    ],
+    "2. Write the bug condition exploration test (before the fix)": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749249822
+      }
+    ],
+    "3. Write preservation tests (before the fix)": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749302360
+      }
+    ],
+    "4. Implement the cache check in `src/aws_agent_toolkit_auth/cli.py`": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749396309
+      }
+    ],
+    "5. Add the remaining fix-checking tests": [
+      {
+        "executionId": "89bd894d-4d7d-435a-95a9-991df8e4a804",
+        "chatSessionId": "sess_d12a7477-0497-4360-a786-ecf816f36de8",
+        "timestamp": 1798749602457
+      }
+    ]
+  }
+}

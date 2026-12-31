@@ -1,6 +1,6 @@
 [project]
   name = "aws-agent-toolkit-auth"
-  version = "0.2.0"
+  version = "0.3.0"
   description = "Launcher that runs `aws sso login` for a profile, then starts the AWS MCP proxy."
   readme = "README.md"
   requires-python = ">=3.12"

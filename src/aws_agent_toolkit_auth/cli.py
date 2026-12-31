@@ -3,12 +3,17 @@ Launcher that signs in with AWS SSO, then starts the AWS MCP proxy.
 """
 
 import argparse
+import configparser
+import hashlib
+import json
 import os
 import shutil
 import subprocess
 import sys
 from collections.abc import Mapping, Sequence
+from datetime import datetime, timezone
 from importlib.metadata import version
+from pathlib import Path
 
 # ------------------------------------------------------------------------------
 # CONSTANTS
@@ -130,6 +135,109 @@ def _exit_code(returncode: int) -> int:
     return returncode
 
 
+def _config_path(env: Mapping[str, str]) -> Path:
+    """
+    Return $AWS_CONFIG_FILE if set and non-empty, else ~/.aws/config.
+    """
+    override: str = env.get("AWS_CONFIG_FILE", "")
+
+    if override:
+        return Path(override)
+
+    return Path.home() / ".aws" / "config"
+
+
+def _sso_cache_dir() -> Path:
+    """
+    Return ~/.aws/sso/cache, resolved at call time so HOME changes apply.
+    """
+    return Path.home() / ".aws" / "sso" / "cache"
+
+
+def _cache_key(config_path: Path, profile: str) -> str | None:
+    """
+    Resolve the profile to sha1(sso_session) or sha1(sso_start_url).
+
+    An sso_session value takes precedence over sso_start_url. Return None when
+    the file, the section, or both keys are absent, or the file cannot be
+    read or parsed.
+    """
+    parser: configparser.ConfigParser = configparser.ConfigParser(interpolation=None, strict=False)
+
+    try:
+        with config_path.open(encoding="utf-8") as handle:
+            parser.read_file(handle)
+    except (OSError, ValueError, configparser.Error):
+        return None
+
+    section: str = "default" if profile == "default" else f"profile {profile}"
+
+    if not parser.has_section(section):
+        return None
+
+    for option in ("sso_session", "sso_start_url"):
+        value: str = parser.get(section, option, fallback="").strip()
+
+        if value:
+            return hashlib.sha1(value.encode("utf-8"), usedforsecurity=False).hexdigest()
+
+    return None
+
+
+def _parse_expiry(value: object) -> datetime | None:
+    """
+    Parse an expiresAt value into an aware UTC datetime.
+
+    Accept an ISO 8601 string with a Z suffix, a UTC offset, or the older UTC
+    suffix. A naive result is treated as UTC. Return None for anything else.
+    """
+    if not isinstance(value, str):
+        return None
+
+    text: str = value.strip()
+
+    if text.endswith("UTC"):
+        text = text[: -len("UTC")] + "+00:00"
+    elif text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+
+    try:
+        parsed: datetime = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=timezone.utc)
+
+    return parsed.astimezone(timezone.utc)
+
+
+def _cache_is_valid(config_path: Path, cache_dir: Path, profile: str, now: datetime) -> bool:
+    """
+    Return True only when the profile's SSO cache file holds a JSON object whose
+    expiresAt is later than now. Never raises.
+    """
+    try:
+        key: str | None = _cache_key(config_path, profile)
+
+        if key is None:
+            return False
+
+        data: object = json.loads((cache_dir / f"{key}.json").read_text(encoding="utf-8"))
+
+        if not isinstance(data, dict):
+            return False
+
+        expiry: datetime | None = _parse_expiry(data.get("expiresAt"))
+
+        if expiry is None:
+            return False
+
+        return expiry > now
+    except (OSError, ValueError, KeyError, TypeError, RecursionError, configparser.Error):
+        return False
+
+
 # ------------------------------------------------------------------------------
 # PUBLIC FUNCTIONS
 
@@ -158,22 +266,23 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         return 127
 
-    try:
-        result: subprocess.CompletedProcess[bytes] = subprocess.run(_login_command(aws, profile), check=False)
-    except KeyboardInterrupt:
-        _error(f"sign-in for profile '{profile}' was interrupted.")
+    if not _cache_is_valid(_config_path(os.environ), _sso_cache_dir(), profile, datetime.now(timezone.utc)):
+        try:
+            result: subprocess.CompletedProcess[bytes] = subprocess.run(_login_command(aws, profile), check=False)
+        except KeyboardInterrupt:
+            _error(f"sign-in for profile '{profile}' was interrupted.")
 
-        return 130
+            return 130
 
-    if result.returncode != 0:
-        _error(
-            f"'aws sso login --profile {profile}' failed with exit code "
-            f"{result.returncode}. Check that profile '{profile}' exists in "
-            "~/.aws/config and has SSO settings (sso_session or "
-            "sso_start_url)."
-        )
+        if result.returncode != 0:
+            _error(
+                f"'aws sso login --profile {profile}' failed with exit code "
+                f"{result.returncode}. Check that profile '{profile}' exists in "
+                "~/.aws/config and has SSO settings (sso_session or "
+                "sso_start_url)."
+            )
 
-        return _exit_code(result.returncode)
+            return _exit_code(result.returncode)
 
     env: dict[str, str] = _proxy_env(os.environ, profile, region)
 

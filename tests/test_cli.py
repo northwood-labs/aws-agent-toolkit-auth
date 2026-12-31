@@ -2,10 +2,15 @@
 Example tests for the launcher. No real `aws` or `uvx` runs.
 """
 
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+from unittest import mock
+
 from tryke import expect, test
 
 from aws_agent_toolkit_auth.cli import DEFAULT_REGION, MCP_ENDPOINT, PROXY_PACKAGE
-from tests._helpers import DEFAULT_PATHS, run_main
+from tests._helpers import DEFAULT_PATHS, run_main, sso_cache_file, sso_session_config
 
 AWS = DEFAULT_PATHS["aws"]
 UVX = DEFAULT_PATHS["uvx"]
@@ -106,3 +111,68 @@ def exec_oserror() -> None:
     expect(result.code).to_equal(126)
     expect(result.stdout).to_equal("")
     expect(result.stderr).to_contain("boom: no such file")
+
+
+NOW = datetime(2030, 1, 1, 12, 0, 0, tzinfo=timezone.utc)
+FUTURE = NOW + timedelta(hours=1)
+
+
+@test(name="expiresAt exactly equal to now runs login")
+def expiry_equal_to_now_runs_login() -> None:
+    result = run_main(
+        ["--profile", "dev"],
+        config_text=sso_session_config("dev", "work"),
+        cache_files=sso_cache_file("work", NOW),
+        now=NOW,
+    )
+    expect(result.order).to_equal(["run", "exec"])
+
+
+@test(name="default profile resolves from the [default] section")
+def default_profile_uses_default_section() -> None:
+    result = run_main(
+        ["--profile", "default"],
+        config_text=sso_session_config("default", "work"),
+        cache_files=sso_cache_file("work", FUTURE),
+        now=NOW,
+    )
+    expect(result.run_calls).to_have_length(0)
+    expect(result.exec_calls).to_have_length(1)
+
+
+@test(name="valid cache for a different session does not skip login")
+def other_session_cache_does_not_skip_login() -> None:
+    result = run_main(
+        ["--profile", "dev"],
+        config_text=sso_session_config("dev", "work"),
+        cache_files=sso_cache_file("other", FUTURE),
+        now=NOW,
+    )
+    expect(result.order).to_equal(["run", "exec"])
+
+
+@test(name="missing executable returns 127 without reading config or cache")
+def missing_executable_reads_no_files() -> None:
+    reads: list[str] = []
+    original_open = Path.open
+
+    def spy_open(self: Path, mode: str = "r", *args: Any, **kwargs: Any) -> Any:
+        # Package metadata reads (--version support) are not config or cache.
+        if "r" in mode and ".aws" in self.parts:
+            reads.append(str(self))
+
+        return original_open(self, mode, *args, **kwargs)
+
+    with mock.patch.object(Path, "open", spy_open):
+        result = run_main(
+            ["--profile", "dev"],
+            paths={"aws": None, "uvx": UVX},
+            config_text=sso_session_config("dev", "work"),
+            cache_files=sso_cache_file("work", FUTURE),
+            now=NOW,
+        )
+
+    expect(result.code).to_equal(127)
+    expect(reads).to_equal([])
+    expect(result.run_calls).to_have_length(0)
+    expect(result.exec_calls).to_have_length(0)

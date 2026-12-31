@@ -24,7 +24,7 @@ uvx aws-agent-toolkit-auth --profile <profile>
 
 ## Usage
 
-The command runs `aws sso login --profile <profile>`, waits for you to finish signing in, and then replaces itself with `uvx mcp-proxy-for-aws@latest https://aws-mcp.us-east-1.api.aws/mcp`. The proxy runs with `AWS_PROFILE` and `AWS_REGION` set from your options. All other environment variables pass through unchanged.
+The command runs `aws sso login --profile <profile>`, waits for you to finish signing in, and then replaces itself with `uvx mcp-proxy-for-aws@latest https://aws-mcp.us-east-1.api.aws/mcp`. The proxy runs with `AWS_PROFILE` and `AWS_REGION` set from your options. All other environment variables pass through unchanged. The sign-in step is skipped while the cached IAM Identity Center token for the profile is still valid.
 
 ### Options
 
